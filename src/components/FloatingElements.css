@@ -1,0 +1,31 @@
+/* Floating Elements */
+.floating-elements {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-ball {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.1;
+}
+
+.ball-1 {
+  top: 20%;
+  left: 10%;
+}
+
+.ball-2 {
+  top: 60%;
+  right: 15%;
+}
+
+.ball-3 {
+  bottom: 30%;
+  left: 20%;
+}

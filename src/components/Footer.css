@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Bebas+Neue&family=Poppins:wght@300;400;600;700;800&display=swap');
+
+:root {
+  --primary: #f97316;
+  --secondary: #ea580c;
+  --accent: #fbbf24;
+  --dark: #1a1a2e;
+  --light: #eef4f7;
+  --cricket-green: #2d6a4f;
+  --gold: #fbbf24;
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(180deg, #16213e 0%, #0a0e1a 100%);
+  padding: 4rem 2rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    transparent,
+    var(--primary),
+    var(--accent),
+    var(--primary),
+    transparent
+  );
+}
+
+.footer-content {
+  position: relative;
+  z-index: 1;
+}
+
+.designer {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1rem;
+}
+
+.tournament-name {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1.5rem;
+  color: var(--light);
+  margin-bottom: 0.5rem;
+}
+
+.year-footer {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: var(--accent);
+  letter-spacing: 5px;
+}

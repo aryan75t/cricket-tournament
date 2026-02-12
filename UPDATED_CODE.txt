@@ -1,0 +1,366 @@
+═══════════════════════════════════════════════════════════════
+  COMPLETE APP.JS CODE - COPY AND PASTE THIS
+═══════════════════════════════════════════════════════════════
+
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+function App() {
+  const [scrollY, setScrollY] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const [teamName, setTeamName] = useState('');
+  const [captainName, setCaptainName] = useState('');
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const handleRegistration = (e) => {
+    e.preventDefault();
+    if (teamName && captainName) {
+      setShowSuccess(true);
+      setTimeout(() => {
+        setShowSuccess(false);
+        setTeamName('');
+        setCaptainName('');
+      }, 3000);
+    }
+  };
+
+  const prizes = [
+    {
+      position: "प्रथम",
+      amount: "₹15,000",
+      sponsor: "श्रीमती नीतू रविन्द्र जी धोटे",
+      title: "(सरपंच, ग्रा.प. लालावाड़ी)",
+      color: "#FFD700",
+      icon: "🏆"
+    },
+    {
+      position: "द्वितीय",
+      amount: "₹7,000",
+      sponsor: "श्रीमती मालती फुलचंद जी मोड़क",
+      title: "(जनपद सदस्य)",
+      color: "#C0C0C0",
+      icon: "🥈"
+    },
+    {
+      position: "तृतीय",
+      amount: "₹3,500",
+      sponsor: "माँ शारदा क्रिकेट क्लब",
+      title: "लालावाड़ी",
+      color: "#CD7F32",
+      icon: "🥉"
+    }
+  ];
+
+  const specialAwards = [
+    { icon: "🏏", title: "मैन ऑफ द सीरीज" },
+    { icon: "🥎", title: "बेस्ट बॉलर" },
+    { icon: "🏏", title: "बेस्ट बैट्समैन" }
+  ];
+
+  const attractivePrizes = [
+    { icon: "🏆", title: "विजेता टीम ट्रॉफी" },
+    { icon: "🥇", title: "व्यक्तिगत पदक" },
+    { icon: "🎖️", title: "प्रमाण पत्र" },
+    { icon: "🎁", title: "विशेष उपहार" }
+  ];
+
+  const commentators = [
+    "कुनाल पाटनकर",
+    "नरेन्द्र (नंदू) नावंगे",
+    "विकाश पुण्डे"
+  ];
+
+  const rules = [
+    "कमेटी एवं निर्णायक का निर्णय अंतिम एवं सर्वमान्य होगा।",
+    "समय पर उपस्थित न होने पर विपक्षी टीम को विजय घोषित किया जायेगा।",
+    "LBW बंद रहेगा, बाकी सभी नियम चालू रहेंगे।",
+    "बॉल कमेटी द्वारा ही दी जायेगी।",
+    "चोट लगने पर खिलाड़ी स्वयं जिम्मेदार होगा।"
+  ];
+
+  const contacts = [
+    "62630-54158",
+    "77719-38737",
+    "83198-08660",
+    "62686-30906"
+  ];
+
+  return (
+    <div className="App">
+      {/* Hero Section */}
+      <section className="hero">
+        <div className="cricket-ball" style={{ transform: `translateY(${scrollY * 0.5}px)` }}></div>
+        <div className="cricket-bat" style={{ transform: `rotate(${scrollY * 0.1}deg)` }}></div>
+        
+        <div className={`hero-content ${isVisible ? 'visible' : ''}`}>
+          <div className="title-wrapper">
+            <h1 className="main-title">माँ शारदा क्रिकेट क्लब</h1>
+            <div className="title-accent"></div>
+          </div>
+          <h2 className="subtitle">टेनिस बॉल क्रिकेट प्रतियोगिता</h2>
+          <div className="year">2026</div>
+        </div>
+
+        <div className="hero-details">
+          <div className="detail-card">
+            <span className="icon">📅</span>
+            <div className="detail-text">
+              <h3>प्रारंभ</h3>
+              <p>10 फरवरी 2026</p>
+            </div>
+          </div>
+          
+          <div className="detail-card">
+            <span className="icon">💰</span>
+            <div className="detail-text">
+              <h3>प्रवेश शुल्क</h3>
+              <p>₹600/-</p>
+            </div>
+          </div>
+          
+          <div className="detail-card">
+            <span className="icon">📍</span>
+            <div className="detail-text">
+              <h3>स्थान</h3>
+              <p>माँ शारदा क्रिकेट ग्राउंड</p>
+              <p className="location-sub">लालावाड़ी (आमला)</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="scroll-indicator">
+          <div className="mouse">
+            <div className="wheel"></div>
+          </div>
+          <div className="arrow">↓</div>
+        </div>
+      </section>
+
+      {/* Registration Section */}
+      <section className="registration-section">
+        <h2 className="section-title">
+          <span className="icon">📝</span>
+          टीम पंजीकरण
+        </h2>
+        
+        <div className="registration-container">
+          <form className="registration-form" onSubmit={handleRegistration}>
+            <div className="form-group">
+              <label htmlFor="teamName">
+                <span className="label-icon">🏏</span>
+                टीम का नाम
+              </label>
+              <input
+                type="text"
+                id="teamName"
+                value={teamName}
+                onChange={(e) => setTeamName(e.target.value)}
+                placeholder="अपनी टीम का नाम दर्ज करें"
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="captainName">
+                <span className="label-icon">👤</span>
+                कप्तान का नाम
+              </label>
+              <input
+                type="text"
+                id="captainName"
+                value={captainName}
+                onChange={(e) => setCaptainName(e.target.value)}
+                placeholder="कप्तान का नाम दर्ज करें"
+                required
+              />
+            </div>
+
+            <button type="submit" className="register-button">
+              <span className="button-icon">✓</span>
+              पंजीकरण करें
+            </button>
+
+            {showSuccess && (
+              <div className="success-message">
+                <span className="success-icon">✓</span>
+                पंजीकरण सफल! हम जल्द ही आपसे संपर्क करेंगे।
+              </div>
+            )}
+          </form>
+
+          <div className="registration-info">
+            <div className="info-card">
+              <span className="info-icon">💰</span>
+              <h3>प्रवेश शुल्क</h3>
+              <p className="info-highlight">₹600/-</p>
+            </div>
+            <div className="info-card">
+              <span className="info-icon">👥</span>
+              <h3>टीम साइज</h3>
+              <p className="info-highlight">11-15 खिलाड़ी</p>
+            </div>
+            <div className="info-card">
+              <span className="info-icon">📅</span>
+              <h3>अंतिम तिथि</h3>
+              <p className="info-highlight">08 फरवरी 2026</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Prizes Section */}
+      <section className="prizes-section">
+        <h2 className="section-title">
+          <span className="icon">🏆</span>
+          इनाम एवं पुरस्कार
+        </h2>
+        
+        <div className="prizes-grid">
+          {prizes.map((prize, index) => (
+            <div 
+              key={index} 
+              className="prize-card"
+              style={{ animationDelay: `${index * 0.2}s` }}
+            >
+              <div className="prize-icon" style={{ color: prize.color }}>
+                {prize.icon}
+              </div>
+              <h3 className="prize-position">{prize.position}</h3>
+              <div className="prize-amount">{prize.amount}</div>
+              <div className="sponsor-info">
+                <p className="sponsor-name">{prize.sponsor}</p>
+                <p className="sponsor-title">{prize.title}</p>
+              </div>
+              <div className="prize-shine"></div>
+            </div>
+          ))}
+        </div>
+
+        <div className="special-awards">
+          <h3>🎁 आकर्षक पुरस्कार (फाइनल)</h3>
+          <div className="awards-list">
+            {specialAwards.map((award, index) => (
+              <div key={index} className="award-item">
+                <span className="award-icon">{award.icon}</span>
+                <span className="award-title">{award.title}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="attractive-prizes">
+          <h3>🌟 अन्य आकर्षक पुरस्कार</h3>
+          <div className="attractive-grid">
+            {attractivePrizes.map((prize, index) => (
+              <div key={index} className="attractive-item">
+                <span className="attractive-icon">{prize.icon}</span>
+                <span className="attractive-title">{prize.title}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Commentators Section */}
+      <section className="commentators-section">
+        <h2 className="section-title">
+          <span className="icon">🎙️</span>
+          विशेष कमेंटेटर
+        </h2>
+        <div className="commentators-grid">
+          {commentators.map((name, index) => (
+            <div 
+              key={index} 
+              className="commentator-card"
+              style={{ animationDelay: `${index * 0.15}s` }}
+            >
+              <div className="mic-icon">🎙️</div>
+              <h3>{name}</h3>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Rules Section */}
+      <section className="rules-section">
+        <h2 className="section-title">
+          <span className="icon">⚖️</span>
+          नियम व शर्तें
+        </h2>
+        <div className="rules-container">
+          {rules.map((rule, index) => (
+            <div 
+              key={index} 
+              className="rule-item"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <div className="rule-number">{index + 1}</div>
+              <p>{rule}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="contact-section">
+        <h2 className="section-title">
+          <span className="icon">📞</span>
+          संपर्क करें
+        </h2>
+        <div className="contacts-grid">
+          {contacts.map((number, index) => (
+            <a 
+              key={index} 
+              href={`tel:${number.replace(/-/g, '')}`}
+              className="contact-card"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <span className="phone-icon">📱</span>
+              <span className="phone-number">{number}</span>
+            </a>
+          ))}
+        </div>
+        
+        <a 
+          href="https://maps.app.goo.gl/rjZ1Eama3h8hoAod7"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="map-button"
+        >
+          <span className="icon">📍</span>
+          गूगल मैप पर देखें
+        </a>
+      </section>
+
+      {/* Footer */}
+      <footer className="footer">
+        <div className="footer-content">
+          <p className="designer">Designed By: Pranay</p>
+          <p className="tournament-name">माँ शारदा क्रिकेट क्लब लालावाड़ी</p>
+          <p className="year-footer">2026</p>
+        </div>
+        <div className="footer-decoration"></div>
+      </footer>
+
+      {/* Floating Cricket Elements */}
+      <div className="floating-elements">
+        <div className="floating-ball ball-1">🏏</div>
+        <div className="floating-ball ball-2">🏏</div>
+        <div className="floating-ball ball-3">🏏</div>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+
+═══════════════════════════════════════════════════════════════
+  END OF APP.JS CODE
+═══════════════════════════════════════════════════════════════

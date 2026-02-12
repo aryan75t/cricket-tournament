@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Bebas+Neue&family=Poppins:wght@300;400;600;700;800&display=swap');
+
+:root {
+  --primary: #3b82f6;
+  --secondary: #1e40af;
+  --accent: #60a5fa;
+  --dark: #1a1a2e;
+  --light: #eef4f7;
+  --cricket-green: #2d6a4f;
+  --gold: #3b82f6;
+}
+
+.names-section {
+  padding: 6rem 2rem;
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, var(--dark) 0%, #16213e 100%);
+}
+
+.section-title {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+  margin-bottom: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--light);
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  border-radius: 2px;
+}
+
+.tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tab {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 107, 53, 0.3);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  color: var(--light);
+}
+
+.tab:hover {
+  background: rgba(255, 107, 53, 0.1);
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.tab.active {
+  background: linear-gradient(135deg, var(--primary) 0%, #e55a2b 100%);
+  color: white;
+  border-color: var(--primary);
+}
+
+.content {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 3rem;
+  border-radius: 30px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 3rem;
+}
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section h3 {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid var(--primary);
+  display: inline-block;
+}
+
+.names-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.name-tag {
+  padding: 1rem 1.5rem;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  transition: all 0.3s ease;
+  border-left: 4px solid var(--primary);
+  color: var(--light);
+}
+
+.name-tag:hover {
+  transform: translateX(5px) scale(1.02);
+  border-left-color: var(--gold);
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .names-section {
+    padding: 3rem 1.5rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .tabs {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .tab {
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .names-grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .content {
+    padding: 2rem 1.5rem;
+  }
+
+  .section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .name-tag {
+    padding: 0.8rem 1.2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .names-section {
+    padding: 2rem 1rem;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title::after {
+    width: 60px;
+  }
+
+  .content {
+    padding: 1.5rem 1rem;
+    border-radius: 20px;
+  }
+
+  .section h3 {
+    font-size: 1.2rem;
+  }
+
+  .name-tag {
+    padding: 0.7rem 1rem;
+    font-size: 0.95rem;
+    border-radius: 12px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .names-section {
+    background: white;
+  }
+
+  .tabs {
+    display: none;
+  }
+
+  .content {
+    box-shadow: none;
+    page-break-inside: avoid;
+    background: white;
+    border: 1px solid #ccc;
+  }
+
+  .name-tag {
+    page-break-inside: avoid;
+    background: #f5f5f5;
+    color: #333;
+  }
+}

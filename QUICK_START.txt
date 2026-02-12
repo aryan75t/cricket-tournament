@@ -1,0 +1,80 @@
+═══════════════════════════════════════════════════════════════
+  माँ शारदा क्रिकेट टूर्नामेंट 2026 - QUICK START GUIDE
+═══════════════════════════════════════════════════════════════
+
+🚀 HOW TO RUN THE WEBSITE:
+
+STEP 1: Extract the ZIP file
+   - Unzip cricket-tournament.zip to a folder
+
+STEP 2: Open Terminal/Command Prompt
+   - Windows: Press Win + R, type "cmd", press Enter
+   - Mac: Press Cmd + Space, type "terminal", press Enter
+   - Linux: Press Ctrl + Alt + T
+
+STEP 3: Navigate to the project folder
+   cd cricket-tournament
+
+STEP 4: Install dependencies (FIRST TIME ONLY)
+   npm install
+   
+   (This will take 2-3 minutes)
+
+STEP 5: Start the website
+   npm start
+   
+   The website will automatically open at:
+   http://localhost:3000
+
+═══════════════════════════════════════════════════════════════
+
+✅ REQUIREMENTS:
+   - Node.js version 14 or higher
+   - npm (comes with Node.js)
+   
+   Don't have Node.js? Download from: https://nodejs.org/
+
+═══════════════════════════════════════════════════════════════
+
+📦 WHAT'S INCLUDED:
+   ✓ Fully animated React website
+   ✓ Responsive design (mobile, tablet, desktop)
+   ✓ Complete tournament information
+   ✓ Prize details and sponsors
+   ✓ Contact numbers (clickable)
+   ✓ Google Maps integration
+   ✓ Hindi language support
+
+═══════════════════════════════════════════════════════════════
+
+🛑 TROUBLESHOOTING:
+
+Problem: "npm is not recognized"
+Solution: Install Node.js from https://nodejs.org/
+
+Problem: Port 3000 already in use
+Solution: Close other applications using port 3000
+          or run: npx kill-port 3000
+
+Problem: Dependencies won't install
+Solution: Run these commands:
+          npm cache clean --force
+          rm -rf node_modules package-lock.json
+          npm install
+
+═══════════════════════════════════════════════════════════════
+
+📞 CONTACT:
+   - 62630-54158
+   - 77719-38737
+   - 83198-08660
+   - 62686-30906
+
+📍 LOCATION: Maa Sharda Cricket Ground, Lalawadi (Amla)
+
+═══════════════════════════════════════════════════════════════
+
+Designed by: Pranay
+Made with ❤️ for Maa Sharda Cricket Club
+
+═══════════════════════════════════════════════════════════════

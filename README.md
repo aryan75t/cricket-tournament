@@ -199,7 +199,7 @@ This project is created for Maa Sharda Cricket Club Lalawadi.
 
 ## 👨‍💻 Credits
 
-**Designed By**: Pranay
+**Designed By**: AryanTay
 
 ---
 
